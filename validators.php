@@ -2,12 +2,24 @@
 // validators.php
 
 /**
+ * Вспомогательная функция для подсчёта длины строки в символах UTF-8.
+ * Использует iconv, если доступно, иначе – регулярное выражение.
+ */
+function utf8_strlen($string) {
+    if (function_exists('iconv_strlen')) {
+        return iconv_strlen($string, 'UTF-8');
+    }
+    // Запасной вариант через регулярное выражение
+    return preg_match_all('/./u', $string, $matches);
+}
+
+/**
  * Проверяет ФИО: только буквы, пробелы, дефис, не более 150 символов
  */
 function validateFullName($value) {
     $value = trim($value);
     if ($value === '') return 'empty';
-    if (mb_strlen($value) > 150) return 'length';
+    if (utf8_strlen($value) > 150) return 'length';
     if (!preg_match('/^[a-zA-Zа-яА-ЯёЁ\s\-]+$/u', $value)) return 'invalid';
     return null;
 }
@@ -79,7 +91,7 @@ function validateLanguages($values) {
 function validateBio($value) {
     $value = trim($value);
     if ($value === '') return 'empty';
-    if (mb_strlen($value) > 5000) return 'length';
+    if (utf8_strlen($value) > 5000) return 'length';
     return null;
 }
 
