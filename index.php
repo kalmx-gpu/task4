@@ -49,12 +49,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
         $values['languages'] = [];
     }
 
-    // Подключаем форму (ей нужны $messages, $errors, $values)
     include('form.php');
     exit();
 }
 
-// ------------------- Обработка POST -------------------
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $data = $_POST;
     $errors = validateAllFields($data); // валидация (регулярные выражения)
@@ -103,19 +101,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         setcookie('save', '1');
     } catch (Exception $e) {
         error_log('Ошибка сохранения: ' . $e->getMessage());
-        // Можно вывести сообщение, но по заданию при успешной БД только success
     }
 
     header('Location: index.php');
     exit();
 }
 
-/**
- * Возвращает текст ошибки для каждого поля с описанием допустимых символов
- */
+
 function getFieldError($field) {
     $messages = [
-        'full_name' => 'ФИО должно содержать только буквы, пробелы и дефис (не более 150 символов).',
+        'full_name' => 'ФИО должно содержать только буквы, пробелы и дефис',
         'phone' => 'Телефон должен содержать 11 цифр, начиная с 7 или 8.',
         'email' => 'Email должен соответствовать формату username@domain.ru.',
         'birth_date' => 'Дата рождения должна быть в формате ГГГГ-ММ-ДД и не быть позже текущей.',

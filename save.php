@@ -2,7 +2,6 @@
 require_once 'config.php';
 
 
- //Сохраняет заявку и выбранные языки в БД.
  
 function saveApplication($data) {
     // Загружаем конфиг и создаём подключение PDO
@@ -16,10 +15,8 @@ function saveApplication($data) {
     ]);
     
     try {
-        // Начинаем транзакцию – либо всё сохранится, либо ничего
         $pdo->beginTransaction();
         
-        // 1. Вставка в таблицу applications
         $stmt = $pdo->prepare("
             INSERT INTO applications 
             (full_name, phone, email, birth_date, gender, bio, contract_agreed)
@@ -58,13 +55,11 @@ function saveApplication($data) {
             }
         }
         
-        // Если всё прошло успешно, фиксируем транзакцию
         $pdo->commit();
         return $applicationId;
         
     } catch (Exception $e) {
-        // В случае ошибки откатываем изменения
         $pdo->rollBack();
-        throw $e; // Пробрасываем исключение дальше
+        throw $e; 
     }
 }

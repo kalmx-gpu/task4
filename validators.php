@@ -1,10 +1,7 @@
 <?php
 // validators.php
 
-/**
- * Вспомогательная функция для подсчёта длины строки в символах UTF-8.
- * Использует iconv, если доступно, иначе – регулярное выражение.
- */
+/
 function utf8_strlen($string) {
     if (function_exists('iconv_strlen')) {
         return iconv_strlen($string, 'UTF-8');
@@ -13,9 +10,7 @@ function utf8_strlen($string) {
     return preg_match_all('/./u', $string, $matches);
 }
 
-/**
- * Проверяет ФИО: только буквы, пробелы, дефис, не более 150 символов
- */
+
 function validateFullName($value) {
     $value = trim($value);
     if ($value === '') return 'empty';
@@ -24,9 +19,7 @@ function validateFullName($value) {
     return null;
 }
 
-/**
- * Проверяет телефон: ровно 11 цифр, первая 7 или 8
- */
+
 function validatePhone($value) {
     $value = trim($value);
     if ($value === '') return 'empty';
@@ -35,9 +28,7 @@ function validatePhone($value) {
     return null;
 }
 
-/**
- * Проверяет email регулярным выражением
- */
+
 function validateEmail($value) {
     $value = trim($value);
     if ($value === '') return 'empty';
@@ -45,9 +36,7 @@ function validateEmail($value) {
     return null;
 }
 
-/**
- * Проверяет дату рождения: формат ГГГГ-ММ-ДД, дата не в будущем, не старше 120 лет
- */
+
 function validateBirthDate($value) {
     if (empty($value)) return 'empty';
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) return 'invalid_format';
@@ -65,17 +54,13 @@ function validateBirthDate($value) {
     return null;
 }
 
-/**
- * Проверяет пол
- */
+
 function validateGender($value) {
     if (!in_array($value, ['male', 'female'])) return 'invalid';
     return null;
 }
 
-/**
- * Проверяет языки программирования
- */
+
 function validateLanguages($values) {
     if (!is_array($values) || count($values) == 0) return 'empty';
     $allowed = ['Pascal','C','C++','JavaScript','PHP','Python','Java','Haskell','Clojure','Prolog','Scala','Go'];
@@ -85,9 +70,7 @@ function validateLanguages($values) {
     return null;
 }
 
-/**
- * Проверяет биографию
- */
+
 function validateBio($value) {
     $value = trim($value);
     if ($value === '') return 'empty';
@@ -95,18 +78,13 @@ function validateBio($value) {
     return null;
 }
 
-/**
- * Проверяет чекбокс контракта
- */
+
 function validateContract($value) {
     if ($value != '1') return 'not_checked';
     return null;
 }
 
-/**
- * Основная функция валидации всех полей.
- * Возвращает массив ошибок (ключ – имя поля, значение – код ошибки)
- */
+
 function validateAllFields($data) {
     $errors = [];
     $fields = [
