@@ -1,7 +1,7 @@
 <?php
-// validators.php
 
-/
+
+
 function utf8_strlen($string) {
     if (function_exists('iconv_strlen')) {
         return iconv_strlen($string, 'UTF-8');
