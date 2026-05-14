@@ -35,7 +35,7 @@ function saveApplication($data) {
         // Получаем ID только что вставленной записи
         $applicationId = $pdo->lastInsertId();
         
-        // 2. Получаем ID выбранных языков из справочника
+        //  Получаем ID выбранных языков из справочника
         if (!empty($data['languages'])) {
             $placeholders = implode(',', array_fill(0, count($data['languages']), '?'));
             $stmtLang = $pdo->prepare("
@@ -45,7 +45,7 @@ function saveApplication($data) {
             $stmtLang->execute($data['languages']);
             $languages = $stmtLang->fetchAll(); 
             
-            // 3. Вставляем связи в таблицу application_languages
+            //Вставляем связи в таблицу application_languages
             $stmtLink = $pdo->prepare("
                 INSERT INTO application_languages (application_id, language_id)
                 VALUES (?, ?)

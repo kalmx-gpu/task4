@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
         }
     }
 
-    // Восстановление массива языков (был сериализован)
+    // Восстановление массива языков 
     if (!empty($values['languages'])) {
         $values['languages'] = unserialize($values['languages']);
     } else {
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $data = $_POST;
-    $errors = validateAllFields($data); // валидация (регулярные выражения)
+    $errors = validateAllFields($data); // валидация 
     $has_errors = !empty($errors);
 
     // Для каждого поля устанавливаем временные куки
@@ -63,12 +63,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $error_key = $field . '_error';
         $value_key = $field . '_value';
 
-        // Удаляем старые временные куки (на всякий случай)
         setcookie($error_key, '', 100000);
         setcookie($value_key, '', 100000);
 
         if (isset($errors[$field])) {
-            // Есть ошибка – ставим куку ошибки и сохраняем введённое значение (на 24 часа)
+            // Есть ошибка – ставим куку ошибки и сохраняем введённое значение на 24 часа
             setcookie($error_key, '1', time() + 24 * 60 * 60);
             $value = $data[$field] ?? '';
             if (is_array($value)) {
@@ -79,12 +78,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if ($has_errors) {
-        // Перенаправляем на GET-версию страницы, где отобразятся ошибки
+        // Перенаправляем на гет-версию страницы где отобразятся ошибки
         header('Location: index.php');
         exit();
     }
 
-    // Ошибок нет – сохраняем в БД
+    // Ошибок нет то сохраняем в Бд
     try {
         saveApplication($data);
 
